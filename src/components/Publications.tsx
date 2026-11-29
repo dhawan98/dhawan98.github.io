@@ -10,7 +10,12 @@ import {
   SURVEY_SLUG,
   SURVEY_TITLE,
   surveyArxivAbs,
-  surveyArxivPdf,
+  surveyCanonicalUrl,
+  surveyDoiUrl,
+  surveyPdfUrl,
+  surveyProviderLabel,
+  surveyVenue,
+  surveyYear,
 } from '@/lib/survey';
 
 interface PublicationLink {
@@ -179,13 +184,15 @@ const researchPublications: PublicationProps[] = [
   {
     title: SURVEY_TITLE,
     authors: "Aashish Dhawan",
-    conference: "arXiv preprint",
-    year: "2026",
+    conference: surveyVenue,
+    year: surveyYear,
     abstract: "A survey of neural planning beyond next-token prediction. It compares four threads of work (autoregressive prediction and multi-step alternatives, trajectory-level generative decision making, world models and search, and grounding and closed-loop planning) through the future information each exposes during learning, organized by five research questions on long-horizon generalization, shortcut learning, compounding error, partial observability, and recovery after execution failure.",
     pageSlug: SURVEY_SLUG,
     extraLinks: [
+      ...(surveyCanonicalUrl ? [{ label: surveyProviderLabel || "Preprint", href: surveyCanonicalUrl }] : []),
       ...(surveyArxivAbs ? [{ label: "arXiv", href: surveyArxivAbs }] : []),
-      ...(surveyArxivPdf ? [{ label: "PDF", href: surveyArxivPdf }] : []),
+      ...(surveyPdfUrl ? [{ label: "PDF", href: surveyPdfUrl }] : []),
+      ...(surveyDoiUrl ? [{ label: "DOI", href: surveyDoiUrl }] : []),
       { label: "BibTeX", href: `/papers/${SURVEY_SLUG}#bibtex`, internal: true },
       { label: "Neural Planning Atlas", href: ATLAS_URL },
       { label: "GitHub resources", href: ATLAS_REPO_URL },

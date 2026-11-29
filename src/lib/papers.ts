@@ -3,6 +3,8 @@
 // Add a new paper by appending an entry here; the /papers/:slug route renders it.
 
 export interface PaperLinks {
+  /** canonical landing page on a preprint repository (TechRxiv, Zenodo, ...); label via Paper.preprintLabel */
+  preprint?: string;
   arxiv?: string;
   pdf?: string;
   code?: string;
@@ -13,6 +15,10 @@ export interface PaperLinks {
   atlas?: string;
   /** public GitHub repository of data/resources (not code) */
   resources?: string;
+  /** https://doi.org/ link of the paper's DOI */
+  doi?: string;
+  /** https://doi.org/ link of the journal version, if different from the preprint */
+  journal?: string;
 }
 
 export interface PaperAuthor {
@@ -51,6 +57,10 @@ export interface Paper {
   authors: PaperAuthor[];
   affiliations: string[];
   links: PaperLinks;
+  /** label for links.preprint, e.g. "TechRxiv" */
+  preprintLabel?: string;
+  /** JSON-LD publisher organization; null omits it, undefined falls back to the venue string */
+  jsonLdPublisher?: string | null;
   /** one-line takeaway shown under the title */
   tldr?: string;
   abstract: string;
@@ -71,29 +81,50 @@ import {
   SURVEY_TITLE,
   atlasStats,
   surveyArxivAbs,
-  surveyArxivPdf,
   surveyBibtex,
+  surveyCanonicalUrl,
+  surveyDoiUrl,
+  surveyJournalDoiUrl,
+  surveyPdfUrl,
+  surveyProviderLabel,
+  surveyVenue,
+  surveyYear,
+} from "./survey";
+
+// The deploy gate in scripts/prerender.mjs reads these through the bundled papers module.
+export {
+  SURVEY_PUBLICATION,
+  APPROVED_PREPRINT_PROVIDERS,
+  SURVEY_TITLE,
+  surveyPublicationProblems,
+  surveyVenue,
+  surveyYear,
 } from "./survey";
 
 const YOU = "Aashish Dhawan";
 
 export const papers: Paper[] = [
   // ─────────────────────────────────────────────────────────────────────────
-  // 0. Neural planning survey (arXiv preprint) + companion atlas
+  // 0. Neural planning survey (provider-independent preprint) + companion atlas
   // ─────────────────────────────────────────────────────────────────────────
   {
     slug: SURVEY_SLUG,
     title: SURVEY_TITLE,
-    venue: "arXiv preprint",
-    year: "2026",
+    venue: surveyVenue,
+    year: surveyYear,
     authors: [{ name: YOU, affiliations: [1], isYou: true }],
     affiliations: ["University of Florida"],
     links: {
+      preprint: surveyCanonicalUrl,
       arxiv: surveyArxivAbs,
-      pdf: surveyArxivPdf,
+      pdf: surveyPdfUrl,
+      doi: surveyDoiUrl,
+      journal: surveyJournalDoiUrl,
       atlas: ATLAS_URL,
       resources: ATLAS_REPO_URL,
     },
+    preprintLabel: surveyProviderLabel,
+    jsonLdPublisher: surveyProviderLabel ?? null,
     tldr:
       "A survey of neural planning that compares learning objectives, trajectory generation, world models, search, and closed-loop decision making through the future information each approach exposes.",
     abstract:

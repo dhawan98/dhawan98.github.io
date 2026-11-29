@@ -1,7 +1,7 @@
 import React from "react";
 import { useParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowLeft, FileText, Award, Quote, Copy, Check, Image as ImageIcon, Map as MapIcon } from "lucide-react";
+import { ArrowLeft, FileText, Award, Quote, Copy, Check, Image as ImageIcon, Map as MapIcon, Link2, BookOpen } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import { SiArxiv } from "react-icons/si";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -52,7 +52,7 @@ const Figure: React.FC<{ figure: PaperFigure; className?: string }> = ({ figure,
 };
 
 /* ------------------------------------------------------------------ */
-/*  Link buttons row (arXiv / PDF / Code / …)                          */
+/*  Link buttons row (preprint / arXiv / PDF / DOI / Code / …)         */
 /* ------------------------------------------------------------------ */
 const LinkButton: React.FC<{ href: string; icon: React.ReactNode; label: string }> = ({
   href,
@@ -230,11 +230,20 @@ const PaperPage: React.FC = () => {
 
           {/* Link buttons */}
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            {paper.links.preprint && (
+              <LinkButton href={paper.links.preprint} icon={<FileText size={16} />} label={paper.preprintLabel || "Preprint"} />
+            )}
             {paper.links.arxiv && (
               <LinkButton href={paper.links.arxiv} icon={<SiArxiv size={16} />} label="arXiv" />
             )}
             {paper.links.pdf && (
               <LinkButton href={paper.links.pdf} icon={<FileText size={16} />} label="PDF" />
+            )}
+            {paper.links.doi && (
+              <LinkButton href={paper.links.doi} icon={<Link2 size={16} />} label="DOI" />
+            )}
+            {paper.links.journal && (
+              <LinkButton href={paper.links.journal} icon={<BookOpen size={16} />} label="Journal version" />
             )}
             {paper.links.code && (
               <LinkButton href={paper.links.code} icon={<FaGithub size={16} />} label="Code" />

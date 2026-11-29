@@ -8,7 +8,7 @@
     "build": "vite build",
     "postbuild": "touch dist/.nojekyll && cp dist/index.html dist/404.html && node scripts/prerender.mjs",
     "preview": "vite preview",
-    "deploy": "npm run build && npm run postbuild && gh-pages -d dist"
+    "deploy": "npm run build && npm run postbuild && node -e \"if(require('fs').existsSync('dist/.preview-build')){console.error('deploy: dist/ is a preview build (ALLOW_UNRELEASED_SURVEY=1); refusing to publish.');process.exit(1)}\" && gh-pages -d dist"
   },
   "dependencies": {
     "@babel/runtime": "^7.27.0",

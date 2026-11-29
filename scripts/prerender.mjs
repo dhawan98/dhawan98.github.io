@@ -49,8 +49,7 @@ const loadPapers = async () => {
     logLevel: "silent",
   });
   try {
-    const mod = await import(pathToFileURL(tmp).href + `?t=${Date.now()}`);
-    return mod.papers;
+    return await import(pathToFileURL(tmp).href + `?t=${Date.now()}`);
   } finally {
     await rm(tmp, { force: true });
   }
@@ -60,6 +59,10 @@ const authorLine = (paper) => paper.authors.map((a) => a.name).join(", ");
 
 const describe = (paper) =>
   paper.metaDescription || paper.tldr || paper.abstract.slice(0, 300);
+
+/** External identifiers of the paper (preprint landing page, DOI, arXiv, journal), without duplicates. */
+const sameAs = (paper) =>
+  [...new Set([paper.links.preprint, paper.links.doi, paper.links.arxiv, paper.links.journal].filter(Boolean))];
 
 const jsonLd = (paper) =>
   JSON.stringify(
@@ -77,17 +80,27 @@ const jsonLd = (paper) =>
           : undefined,
       })),
       datePublished: paper.year,
-      publisher: paper.venue,
+      ...(paper.jsonLdPublisher === undefined
+        ? { publisher: paper.venue }
+        : paper.jsonLdPublisher
+          ? { publisher: { "@type": "Organization", name: paper.jsonLdPublisher } }
+          : {}),
       url: `${ORIGIN}/papers/${paper.slug}/`,
       keywords: paper.keywords,
-      ...(paper.links.arxiv ? { sameAs: paper.links.arxiv } : {}),
+      ...(paper.links.doi
+        ? { identifier: { "@type": "PropertyValue", propertyID: "DOI", value: paper.links.doi.replace(/^https:\/\/doi\.org\//, "") } }
+        : {}),
+      ...(sameAs(paper).length ? { sameAs: sameAs(paper).length === 1 ? sameAs(paper)[0] : sameAs(paper) } : {}),
     },
     null,
     2
   );
 
 const LINK_LABELS = {
+  preprint: "Preprint",
   arxiv: "arXiv",
+  doi: "DOI",
+  journal: "Journal version",
   pdf: "PDF",
   code: "Code",
   project: "Project page",
@@ -103,7 +116,9 @@ const noscriptBody = (paper) => {
     .filter(([, href]) => typeof href === "string" && /^https:\/\//.test(href))
     .map(
       ([kind, href]) =>
-        `          <li><a href="${escapeHtml(href)}">${escapeHtml(LINK_LABELS[kind] || kind)}</a></li>`
+        `          <li><a href="${escapeHtml(href)}">${escapeHtml(
+          (kind === "preprint" && paper.preprintLabel) || LINK_LABELS[kind] || kind
+        )}</a></li>`
     )
     .join("\n");
 
@@ -227,19 +242,100 @@ const sitemap = (papers) => {
   ].join("\n");
 };
 
+/**
+ * Deploy gate for the survey: SURVEY_PUBLICATION must pass surveyPublicationProblems(), and its DOI
+ * must be registered and resolve to the approved provider's site (checked online at doi.org).
+ */
+const normTitle = (s) => String(s).normalize("NFKC").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const normUrl = (u) => {
+  try {
+    const x = new URL(u);
+    return x.hostname.toLowerCase().replace(/^www\./, "") + decodeURIComponent(x.pathname).replace(/\/+$/, "");
+  } catch {
+    return null;
+  }
+};
+
+const surveyGate = async ({
+  SURVEY_PUBLICATION: pub,
+  APPROVED_PREPRINT_PROVIDERS: providers,
+  SURVEY_TITLE: title,
+  surveyPublicationProblems,
+}) => {
+  const fail = (msg) => {
+    throw new Error(
+      `prerender: publication gate: ${msg}. Fill in SURVEY_PUBLICATION in src/lib/survey.ts once the preprint ` +
+        "is public (ALLOW_UNRELEASED_SURVEY=1 permits a local preview build only)."
+    );
+  };
+  if (pub.status === "unreleased") fail("the survey is unreleased");
+  const problems = surveyPublicationProblems(pub);
+  if (problems.length) fail(problems.join("; "));
+  const q = encodeURIComponent(pub.doi).replace(/%2F/gi, "/");
+  const ua = { "User-Agent": "dhawan98-site-prerender/1.0" };
+  const res = await fetch(`https://doi.org/api/handles/${q}?type=URL`, { headers: ua }).catch((e) =>
+    fail(`could not reach doi.org to verify ${pub.doi} (${e.message})`)
+  );
+  const handle = res.ok ? await res.json().catch(() => null) : null;
+  const targets = (handle?.values || []).filter((v) => v.type === "URL").map((v) => v.data?.value);
+  if (!handle || handle.responseCode !== 1 || !targets.length) fail(`DOI ${pub.doi} is not registered`);
+  const hosts = providers[pub.provider].hosts;
+  const onProvider = (u) => {
+    try {
+      const h = new URL(u).hostname.toLowerCase();
+      return hosts.some((x) => h === x || h.endsWith(`.${x}`));
+    } catch {
+      return false;
+    }
+  };
+  if (!targets.some(onProvider)) fail(`DOI ${pub.doi} resolves to ${targets[0]}, not to ${pub.provider}`);
+  // The DOI must belong to this survey, and the canonical URL must be its registered landing page.
+  const landing = targets.some((t) => normUrl(t) && normUrl(t) === normUrl(pub.url));
+  const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const containsDoi = new RegExp(`${escRe(pub.doi.toLowerCase())}(?=$|[/?#&])`).test(decodeURIComponent(pub.url).toLowerCase());
+  if (!landing && !containsDoi)
+    fail(`canonical url is neither the DOI's registered landing page (${targets[0]}) nor a URL containing the DOI`);
+  const metaRes = await fetch(`https://doi.org/${q}`, {
+    headers: { ...ua, Accept: "application/vnd.citationstyles.csl+json" },
+  }).catch((e) => fail(`could not read DOI metadata for ${pub.doi} (${e.message})`));
+  const meta = metaRes.ok ? await metaRes.json().catch(() => null) : null;
+  const metaTitle = Array.isArray(meta?.title) ? meta.title[0] : meta?.title;
+  if (typeof metaTitle !== "string" || normTitle(metaTitle) !== normTitle(title))
+    fail(`DOI ${pub.doi} is registered for a different title: ${String(metaTitle).slice(0, 80)}`);
+  if (!(meta.author || []).some((a) => String(a?.family || "").toLowerCase() === "dhawan"))
+    fail(`DOI ${pub.doi} metadata does not list the survey's author`);
+  console.log(`publication gate: ${pub.provider} DOI ${pub.doi} verified`);
+};
+
 const main = async () => {
   const shell = await readFile(join(dist, "index.html"), "utf8");
-  const papers = await loadPapers();
+  const mod = await loadPapers();
+  const papers = mod.papers;
 
   if (!papers?.length) throw new Error("prerender: no papers found in src/lib/papers.ts");
 
-  // The survey must not go live before its arXiv listing exists (src/lib/survey.ts).
-  const survey = papers.find((p) => p.slug === "neural-planning-survey");
-  if (survey && !survey.links.arxiv && process.env.ALLOW_UNRELEASED_SURVEY !== "1") {
-    throw new Error(
-      "prerender: SURVEY_ARXIV_ID in src/lib/survey.ts is empty. Set it to the public arXiv ID before " +
-        "building for deployment (ALLOW_UNRELEASED_SURVEY=1 permits a local preview build only)."
-    );
+  // Publication gate: the survey must not go live before its preprint is public (src/lib/survey.ts).
+  const PREVIEW_MARKER = join(dist, ".preview-build");
+  if (process.env.ALLOW_UNRELEASED_SURVEY === "1") {
+    console.warn("prerender: ALLOW_UNRELEASED_SURVEY=1, publication gate skipped (local preview build only; do not deploy).");
+    // npm run deploy refuses to publish a dist/ that carries this marker.
+    await writeFile(PREVIEW_MARKER, "Preview build: the survey publication gate was skipped. Do not deploy.\n", "utf8");
+  } else {
+    await surveyGate(mod);
+    await rm(PREVIEW_MARKER, { force: true });
+  }
+
+  // Home page and 404 fallback: the survey's venue in the crawler-visible <noscript> list.
+  const survey = papers.find((p) => p.slug === mod.SURVEY_SLUG || p.slug === "neural-planning-survey");
+  const venueText = escapeHtml(`${survey.venue === "Survey" ? "survey" : survey.venue}, ${survey.year}`);
+  for (const name of ["index.html", "404.html"]) {
+    const file = join(dist, name);
+    const html = await readFile(file, "utf8");
+    const out = html.replace(/<!--survey-venue-->[\s\S]*?<!--\/survey-venue-->/g, venueText);
+    // A second postbuild run (npm run deploy) sees an already-filled copy; anything else means index.html changed shape.
+    if (out === html && !html.includes(`(${venueText})`))
+      throw new Error(`prerender: no survey-venue marker in dist/${name}; index.html changed shape.`);
+    await writeFile(file, out, "utf8");
   }
 
   for (const paper of papers) {
