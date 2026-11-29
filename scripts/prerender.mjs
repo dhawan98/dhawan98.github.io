@@ -86,12 +86,24 @@ const jsonLd = (paper) =>
     2
   );
 
+const LINK_LABELS = {
+  arxiv: "arXiv",
+  pdf: "PDF",
+  code: "Code",
+  project: "Project page",
+  video: "Video",
+  poster: "Poster",
+  atlas: "Neural Planning Atlas",
+  resources: "GitHub resources",
+};
+
 const noscriptBody = (paper) => {
+  // Real anchors, so crawlers that do not run JavaScript can follow the paper's resources.
   const links = Object.entries(paper.links)
-    .filter(([, href]) => href)
+    .filter(([, href]) => typeof href === "string" && /^https:\/\//.test(href))
     .map(
       ([kind, href]) =>
-        `          <li>${escapeHtml(kind)}: ${escapeHtml(href)}</li>`
+        `          <li><a href="${escapeHtml(href)}">${escapeHtml(LINK_LABELS[kind] || kind)}</a></li>`
     )
     .join("\n");
 

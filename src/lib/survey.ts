@@ -34,12 +34,17 @@ export const atlasStats = {
   researchQuestions: 5,
 };
 
-export const surveyBibtex = `@misc{dhawan2026neuralplanning,
-  title         = {Neural Planning Beyond Next-Token Prediction: A Survey of Learning Objectives, World Models, Search, and Closed-Loop Decision Making},
-  author        = {Dhawan, Aashish},
-  year          = {2026},
+// arXiv fields are emitted only once the identifier exists, so a preview never shows a broken reference.
+const arxivFields = SURVEY_ARXIV_ID
+  ? `,
   eprint        = {${SURVEY_ARXIV_ID}},
   archivePrefix = {arXiv},
   primaryClass  = {${SURVEY_ARXIV_PRIMARY}},
-  url           = {https://arxiv.org/abs/${SURVEY_ARXIV_ID}}
+  url           = {https://arxiv.org/abs/${SURVEY_ARXIV_ID}}`
+  : "";
+
+export const surveyBibtex = `@misc{dhawan2026neuralplanning,
+  title         = {${SURVEY_TITLE}},
+  author        = {Dhawan, Aashish},
+  year          = {2026}${arxivFields}
 }`;
