@@ -104,7 +104,11 @@ const BibtexBlock: React.FC<{ bibtex: string }> = ({ bibtex }) => {
         {copied ? <Check size={14} className="text-green-500" /> : <Copy size={14} />}
         {copied ? "Copied" : "Copy"}
       </button>
-      <pre className="overflow-x-auto rounded-xl border border-border bg-secondary/40 p-5 text-sm leading-relaxed">
+      <pre
+        tabIndex={0}
+        aria-label="BibTeX citation"
+        className="overflow-x-auto rounded-xl border border-border bg-secondary/40 p-5 text-sm leading-relaxed focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+      >
         <code className="font-mono text-foreground/90">{bibtex}</code>
       </pre>
     </div>
