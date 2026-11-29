@@ -9,6 +9,10 @@ export interface PaperLinks {
   project?: string;
   video?: string;
   poster?: string;
+  /** companion web resource, e.g. a research atlas */
+  atlas?: string;
+  /** public GitHub repository of data/resources (not code) */
+  resources?: string;
 }
 
 export interface PaperAuthor {
@@ -60,9 +64,73 @@ export interface Paper {
   metaDescription?: string;
 }
 
+import {
+  ATLAS_REPO_URL,
+  ATLAS_URL,
+  SURVEY_SLUG,
+  SURVEY_TITLE,
+  atlasStats,
+  surveyArxivAbs,
+  surveyArxivPdf,
+  surveyBibtex,
+} from "./survey";
+
 const YOU = "Aashish Dhawan";
 
 export const papers: Paper[] = [
+  // ─────────────────────────────────────────────────────────────────────────
+  // 0. Neural planning survey (arXiv preprint) + companion atlas
+  // ─────────────────────────────────────────────────────────────────────────
+  {
+    slug: SURVEY_SLUG,
+    title: SURVEY_TITLE,
+    venue: "arXiv preprint",
+    year: "2026",
+    authors: [{ name: YOU, affiliations: [1], isYou: true }],
+    affiliations: ["University of Florida"],
+    links: {
+      arxiv: surveyArxivAbs,
+      pdf: surveyArxivPdf,
+      atlas: ATLAS_URL,
+      resources: ATLAS_REPO_URL,
+    },
+    tldr:
+      "A survey of neural planning that compares learning objectives, trajectory generation, world models, search, and closed-loop decision making through the future information each approach exposes.",
+    abstract:
+      "Long-horizon planning requires decisions whose value depends on future states, actions, and observations, not only immediate prediction accuracy. We survey four lines of work on neural planning, which we call threads: autoregressive prediction and multi-step alternatives, trajectory-level generative decision making, world models and search, and grounding and closed-loop planning. We compare the threads through future-information exposure: what information about later states, actions, outcomes, or deliberative computations a model receives through its learning targets or conditioning inputs. This exposure is multidimensional, not scalar; we pair it with five secondary design axes, including execution-time feedback, kept separate from exposure. Five research questions organize the review, one per challenge: long-horizon generalization, shortcut learning, compounding error, partial observability, and recovery after execution failure. Richer supervision, trajectory generation, predictive dynamics, search, and closed-loop feedback act on different parts of the planning pipeline; we treat them as complementary design choices, not levels of capability. Each brings its own limitation: data and objective constraints, rollout error, inference cost, evaluator dependence, or incomplete recovery. Across eight task families, the better approach depends on conditions such as reward density, dataset, execution protocol, pretraining, and search budget, and no reviewed comparison isolates a single mechanism across threads; the closest, in discrete symbolic tasks, match model size, not test-time compute. Benchmark success alone does not establish general planning capability; evaluation must isolate it through interventions. Progress depends less on exposing a longer future than on choosing which future variables to supervise, which computation to amortize, and when interaction must resolve uncertainty.",
+    teaser: {
+      src: `/papers/${SURVEY_SLUG}/taxonomy.svg`,
+      alt: "Diagram of the survey's four research threads: autoregressive prediction and multi-step alternatives, trajectory-level generative decision making, world models and search, and grounding and closed-loop planning.",
+      caption: "The four threads of neural planning compared in the survey.",
+    },
+    highlights: [
+      `Neural Planning Atlas: ${atlasStats.papers} papers, ${atlasStats.surveyed} discussed in the survey and ${atlasStats.additional} as additional reading.`,
+      `Organized by ${atlasStats.threads} research threads and ${atlasStats.researchQuestions} research questions, with benchmarks, a taxonomy, and a timeline.`,
+      "The full collection is downloadable as CSV, JSON, and BibTeX.",
+    ],
+    sections: [
+      {
+        title: "Neural Planning Atlas",
+        paragraphs: [
+          "The companion Neural Planning Atlas is an open research atlas of neural planning beyond next-token prediction, spanning learning objectives, trajectory generation, world models, search, and closed-loop decision making. It indexes every paper discussed in the survey together with additional reading, and lets readers filter by thread, research question, benchmark, and year.",
+        ],
+      },
+    ],
+    keywords: [
+      "neural planning",
+      "world models",
+      "neural reasoning",
+      "long-horizon decision making",
+      "next-token prediction",
+      "trajectory generation",
+      "search",
+      "closed-loop planning",
+      "survey",
+    ],
+    metaDescription:
+      "Aashish Dhawan — a survey of neural planning beyond next-token prediction: learning objectives, trajectory generation, world models, search, and closed-loop decision making, with the companion Neural Planning Atlas.",
+    bibtex: surveyBibtex,
+  },
   // ─────────────────────────────────────────────────────────────────────────
   // 1. WMT26 shared task system paper
   // ─────────────────────────────────────────────────────────────────────────

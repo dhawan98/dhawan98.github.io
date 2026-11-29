@@ -1,5 +1,6 @@
 
 import React from 'react';
+import { Link } from 'react-router-dom';
 import AnimatedSection from './AnimatedSection';
 import ResumeCTA from './ResumeCTA';
 import SocialLinks from './SocialLinks';
@@ -25,9 +26,17 @@ const Bio: React.FC = () => {
               University of Florida, Gainesville, FL
             </p>
             <p className="leading-relaxed mb-6">
-              I research multimodal AI and low-resource NLP at the{' '}
-              <span className="font-semibold">Data Science and Research Lab</span> at the
-              University of Florida, advised by{' '}
+              I research multimodal AI, low-resource NLP, and neural planning (world models,
+              neural reasoning, and long-horizon decision making) at the{' '}
+              <a
+                href="https://dsr.cise.ufl.edu/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold hover-underline"
+              >
+                Data Science Research (DSR) Lab
+              </a>{' '}
+              at the University of Florida, advised by{' '}
               <span className="font-semibold">Dr. Daisy Wang</span>. My recent work on
               retrieval-augmented translation for Indigenous languages won the{' '}
               <span className="font-semibold">AmericasNLP 2026 Shared Task</span> at
@@ -41,6 +50,17 @@ const Bio: React.FC = () => {
               health-tech startup and ran experiments at ISRO and the University of Sydney. I teach ML and Programming Languages at UF and have
               mentored 300+ students on projects ranging from AI chatbots to real-time
               computer vision. I like problems at the edge of what models can currently do.
+            </p>
+            <p className="leading-relaxed mb-8">
+              I also wrote a survey of{' '}
+              <Link to="/papers/neural-planning-survey" className="font-semibold hover-underline">
+                neural planning beyond next-token prediction
+              </Link>{' '}
+              and maintain its companion{' '}
+              <a href="https://dhawan98.github.io/awesome-neural-planning/" className="font-semibold hover-underline">
+                Neural Planning Atlas
+              </a>
+              , an open collection of the papers it reviews.
             </p>
           </div>
 

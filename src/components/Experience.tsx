@@ -26,7 +26,7 @@ const experiences: ExperienceProps[] = [
   },
   {
     role: 'Machine Learning Researcher',
-    company: 'Data Science & Research Lab, University of Florida',
+    company: 'Data Science Research (DSR) Lab, University of Florida',
     year: 'May 2024 – Present',
     description: [
       'Built a few-shot object detection pipeline (CLIP + SAM + DINO + Adaptive Feature Transfer + OHAC) that improved accuracy by 15% over CLIP baselines while preserving concept-level visual explanations.',

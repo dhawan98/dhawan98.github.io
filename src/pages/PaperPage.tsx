@@ -1,7 +1,7 @@
 import React from "react";
 import { useParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowLeft, FileText, Award, Quote, Copy, Check, Image as ImageIcon } from "lucide-react";
+import { ArrowLeft, FileText, Award, Quote, Copy, Check, Image as ImageIcon, Map as MapIcon } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import { SiArxiv } from "react-icons/si";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -129,7 +129,10 @@ const PaperPage: React.FC = () => {
   const paper: Paper | undefined = getPaperBySlug(slug);
 
   React.useEffect(() => {
-    window.scrollTo(0, 0);
+    // Honour in-page anchors such as /papers/<slug>#bibtex; otherwise start at the top.
+    const target = window.location.hash ? document.getElementById(window.location.hash.slice(1)) : null;
+    if (target) target.scrollIntoView();
+    else window.scrollTo(0, 0);
     if (paper) {
       document.title = `${paper.title} · Aashish Dhawan`;
     }
@@ -232,6 +235,12 @@ const PaperPage: React.FC = () => {
             {paper.links.code && (
               <LinkButton href={paper.links.code} icon={<FaGithub size={16} />} label="Code" />
             )}
+            {paper.links.atlas && (
+              <LinkButton href={paper.links.atlas} icon={<MapIcon size={16} />} label="Neural Planning Atlas" />
+            )}
+            {paper.links.resources && (
+              <LinkButton href={paper.links.resources} icon={<FaGithub size={16} />} label="Resources" />
+            )}
             {paper.links.project && (
               <LinkButton href={paper.links.project} icon={<FileText size={16} />} label="Project" />
             )}
@@ -305,7 +314,7 @@ const PaperPage: React.FC = () => {
         )}
 
         {/* BibTeX */}
-        <section className="mt-16">
+        <section id="bibtex" className="mt-16 scroll-mt-24">
           <div className="mb-4 flex items-center gap-2">
             <Quote size={18} className="text-muted-foreground" />
             <h2 className="text-xl font-medium">BibTeX</h2>

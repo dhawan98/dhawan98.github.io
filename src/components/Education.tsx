@@ -18,7 +18,7 @@ const degrees: Degree[] = [
     institution: "University of Florida",
     location: "Gainesville, FL",
     period: "Aug 2025 – May 2028 (Expected)",
-    lab: "Data Science and Research Lab",
+    lab: "Data Science Research (DSR) Lab",
     advisor: "Advised by Dr. Daisy Wang",
   },
   {

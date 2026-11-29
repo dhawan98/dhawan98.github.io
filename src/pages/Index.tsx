@@ -12,6 +12,7 @@ import ResumeCTA from '@/components/ResumeCTA';
 import Experience from "@/components/Experience";
 import Skills from '@/components/Skills';
 import BeyondTheLab from '@/components/BeyondTheLab'
+import FeaturedResearch from '@/components/FeaturedResearch';
 
 
 const Index = () => {
@@ -69,6 +70,8 @@ const Index = () => {
       
       {/* Main Content Sections */}
       <Bio />
+      <div className="section-divider" />
+      <FeaturedResearch />
       <div className="section-divider" />
       <Education />
       <div className="section-divider" />

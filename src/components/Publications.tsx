@@ -4,6 +4,21 @@ import { Link } from 'react-router-dom';
 import { ExternalLink, FileText, ArrowRight } from 'lucide-react';
 import AnimatedSection from './AnimatedSection';
 import { cn } from '@/lib/utils';
+import {
+  ATLAS_REPO_URL,
+  ATLAS_URL,
+  SURVEY_SLUG,
+  SURVEY_TITLE,
+  surveyArxivAbs,
+  surveyArxivPdf,
+} from '@/lib/survey';
+
+interface PublicationLink {
+  label: string;
+  href: string;
+  /** internal route rendered with react-router <Link> */
+  internal?: boolean;
+}
 
 interface PublicationProps {
   title: string;
@@ -17,6 +32,8 @@ interface PublicationProps {
   image?: string;
   /** when set, the publication links to an internal project page at /papers/:slug */
   pageSlug?: string;
+  /** additional labelled links (arXiv, PDF, BibTeX, resources) */
+  extraLinks?: PublicationLink[];
   className?: string;
 }
 
@@ -30,6 +47,7 @@ const Publication: React.FC<PublicationProps> = ({
   articleUrl,
   codeUrl,
   pageSlug,
+  extraLinks,
   className
 }) => {
   const [isExpanded, setIsExpanded] = React.useState(false);
@@ -116,6 +134,30 @@ const Publication: React.FC<PublicationProps> = ({
           </a>
         )}
 
+        {extraLinks?.map((l) =>
+          l.internal ? (
+            <Link
+              key={l.label}
+              to={l.href}
+              className="inline-flex items-center gap-1 text-sm hover-underline"
+            >
+              <FileText size={16} />
+              <span>{l.label}</span>
+            </Link>
+          ) : (
+            <a
+              key={l.label}
+              href={l.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-sm hover-underline"
+            >
+              <ExternalLink size={16} />
+              <span>{l.label}</span>
+            </a>
+          )
+        )}
+
         {!pageSlug && codeUrl && (
           <a
             href={codeUrl}
@@ -134,6 +176,21 @@ const Publication: React.FC<PublicationProps> = ({
 };
 
 const researchPublications: PublicationProps[] = [
+  {
+    title: SURVEY_TITLE,
+    authors: "Aashish Dhawan",
+    conference: "arXiv preprint",
+    year: "2026",
+    abstract: "A survey of neural planning beyond next-token prediction. It compares four threads of work (autoregressive prediction and multi-step alternatives, trajectory-level generative decision making, world models and search, and grounding and closed-loop planning) through the future information each exposes during learning, organized by five research questions on long-horizon generalization, shortcut learning, compounding error, partial observability, and recovery after execution failure.",
+    pageSlug: SURVEY_SLUG,
+    extraLinks: [
+      ...(surveyArxivAbs ? [{ label: "arXiv", href: surveyArxivAbs }] : []),
+      ...(surveyArxivPdf ? [{ label: "PDF", href: surveyArxivPdf }] : []),
+      { label: "BibTeX", href: `/papers/${SURVEY_SLUG}#bibtex`, internal: true },
+      { label: "Neural Planning Atlas", href: ATLAS_URL },
+      { label: "GitHub resources", href: ATLAS_REPO_URL },
+    ],
+  },
   {
     title: "BM25-Augmented Many-Shot Translation for Low-Resource North-Eastern Indian Languages",
     authors: "Aashish Dhawan, Christopher Driggers-Ellis, Dzmitry Kasinets, Christan Grant, Daisy Zhe Wang",

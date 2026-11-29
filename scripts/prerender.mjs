@@ -221,6 +221,15 @@ const main = async () => {
 
   if (!papers?.length) throw new Error("prerender: no papers found in src/lib/papers.ts");
 
+  // The survey must not go live before its arXiv listing exists (src/lib/survey.ts).
+  const survey = papers.find((p) => p.slug === "neural-planning-survey");
+  if (survey && !survey.links.arxiv && process.env.ALLOW_UNRELEASED_SURVEY !== "1") {
+    throw new Error(
+      "prerender: SURVEY_ARXIV_ID in src/lib/survey.ts is empty. Set it to the public arXiv ID before " +
+        "building for deployment (ALLOW_UNRELEASED_SURVEY=1 permits a local preview build only)."
+    );
+  }
+
   for (const paper of papers) {
     const dir = join(dist, "papers", paper.slug);
     await mkdir(dir, { recursive: true });

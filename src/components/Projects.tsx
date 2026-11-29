@@ -11,6 +11,10 @@ interface ProjectCardProps {
   technologies: string[];
   githubUrl?: string;
   demoUrl?: string;
+  /** label for the demo link (default "Demo") */
+  demoLabel?: string;
+  /** "contain" for diagrams that must not be cropped */
+  imageFit?: "cover" | "contain";
   className?: string;
 }
 
@@ -21,6 +25,8 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   technologies,
   githubUrl,
   demoUrl,
+  demoLabel = "Demo",
+  imageFit = "cover",
   className
 }) => {
   return (
@@ -31,11 +37,14 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
         className
       )}
     >
-      <div className="relative aspect-video overflow-hidden">
+      <div className={cn("relative aspect-video overflow-hidden", imageFit === "contain" && "bg-white p-4 flex items-center")}>
         <img
           src={image}
           alt={title}
-          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          className={cn(
+            "w-full h-full transition-transform duration-700 group-hover:scale-105",
+            imageFit === "contain" ? "object-contain" : "object-cover"
+          )}
         />
       </div>
 
@@ -74,10 +83,10 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-sm hover-underline"
-              aria-label={`View ${title} demo`}
+              aria-label={`View ${title} ${demoLabel.toLowerCase()}`}
             >
               <ExternalLink size={16} />
-              <span>Demo</span>
+              <span>{demoLabel}</span>
             </a>
           )}
         </div>
@@ -88,6 +97,16 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
 
 const Projects: React.FC = () => {
   const projects = [
+    {
+      title: "Neural Planning Atlas",
+      description: "An open research atlas of neural planning beyond next-token prediction, spanning learning objectives, trajectory generation, world models, search, and closed-loop decision making. Companion resource to my survey: 201 papers organized by research thread, research question, and benchmark, downloadable as CSV, JSON, and BibTeX.",
+      image: "/papers/neural-planning-survey/taxonomy.svg",
+      technologies: ["Neural planning", "World models", "Survey", "Open data"],
+      githubUrl: "https://github.com/dhawan98/awesome-neural-planning",
+      demoUrl: "https://dhawan98.github.io/awesome-neural-planning/",
+      demoLabel: "Atlas",
+      imageFit: "contain" as const
+    },
     {
       title: "Latent Recurrent World-Model Reasoning for Vision–Language Agents",
       description: "Extended a text-based maze navigation architecture to visual inputs by replacing symbolic maze prefixes with CNN-derived visual tokens. Compared autoregressive vs. masked multi-step prediction models across visual maze settings, analyzing generalization, perception bottlenecks, and convergence speed.",

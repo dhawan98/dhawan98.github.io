@@ -5,6 +5,7 @@ export interface SectionLink {
 
 export const navigationItems: SectionLink[] = [
   { id: 'bio', label: 'About' },
+  { id: 'atlas', label: 'Atlas' },
   { id: 'education', label: 'Education' },
   { id: 'experience', label: 'Experience' },
   { id: 'skills', label: 'Skills' },
