@@ -290,7 +290,18 @@ const surveyGate = async ({
   };
   if (!targets.some(onProvider)) fail(`DOI ${pub.doi} resolves to ${targets[0]}, not to ${pub.provider}`);
   // The DOI must belong to this survey, and the canonical URL must be its registered landing page.
-  const landing = targets.some((t) => normUrl(t) && normUrl(t) === normUrl(pub.url));
+  let landing = targets.some((t) => normUrl(t) && normUrl(t) === normUrl(pub.url));
+  // Some providers (Zenodo) register https://<host>/doi/<doi>, which redirects once to the record page;
+  // accept that record page when the registered target, on the provider's host, redirects exactly to it.
+  for (const t of landing ? [] : targets.filter(onProvider)) {
+    const r = await fetch(t, { headers: ua, redirect: "manual" }).catch(() => null);
+    const loc = r && r.status >= 300 && r.status < 400 ? r.headers.get("location") : null;
+    const abs = loc ? new URL(loc, t).href : null;
+    if (abs && onProvider(abs) && normUrl(abs) === normUrl(pub.url)) {
+      landing = true;
+      break;
+    }
+  }
   const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const containsDoi = new RegExp(`${escRe(pub.doi.toLowerCase())}(?=$|[/?#&])`).test(decodeURIComponent(pub.url).toLowerCase());
   if (!landing && !containsDoi)
