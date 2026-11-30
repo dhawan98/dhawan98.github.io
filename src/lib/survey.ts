@@ -37,13 +37,13 @@ export interface SurveyPublication {
  * surveyPublicationProblems() and the DOI resolves to the provider.
  */
 export const SURVEY_PUBLICATION: SurveyPublication = {
-  status: "unreleased",
-  provider: null,
-  doi: null,
-  url: null,
-  pdfUrl: null,
-  year: null,
-  license: null,
+  status: "preprint",
+  provider: "Zenodo",
+  doi: "10.5281/zenodo.24671900",
+  url: "https://zenodo.org/records/24671900",
+  pdfUrl: "https://zenodo.org/records/24671900/files/Neural%20Planning.pdf?download=1",
+  year: 2026,
+  license: "CC-BY-4.0",
   arxivId: null,
   arxivPrimaryCategory: null,
   journalRef: null,
