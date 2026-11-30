@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://images.unsplash.com; font-src 'self'; connect-src 'self' ws: wss:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Primary SEO -->
+    <title>Neural Planning Beyond Next-Token Prediction: A Survey of Learning Objectives, World Models, Search, and Closed-Loop Decision Making · Aashish Dhawan</title>
+    <meta name="description" content="Aashish Dhawan — a survey of neural planning beyond next-token prediction: learning objectives, trajectory generation, world models, search, and closed-loop decision making, with the companion Neural Planning Atlas." />
+    <meta
+      name="keywords"
+      content="Aashish Dhawan, PhD student, University of Florida, Data Science Research (DSR) Lab, Dr. Daisy Wang, machine learning researcher, NLP researcher, multimodal AI, low-resource NLP, computer vision, neural planning, world models, AmericasNLP, ACL 2026, AI researcher, ML engineer, applied scientist"
+    />
+    <meta name="author" content="Aashish Dhawan" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://dhawan98.github.io/papers/neural-planning-survey/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://dhawan98.github.io/papers/neural-planning-survey/" />
+    <meta property="og:site_name" content="Aashish Dhawan" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Neural Planning Beyond Next-Token Prediction: A Survey of Learning Objectives, World Models, Search, and Closed-Loop Decision Making · Aashish Dhawan" />
+    <meta property="og:description" content="Aashish Dhawan — a survey of neural planning beyond next-token prediction: learning objectives, trajectory generation, world models, search, and closed-loop decision making, with the companion Neural Planning Atlas." />
+    <meta property="og:image" content="https://dhawan98.github.io/profile.png" />
+    <meta property="og:image:alt" content="Aashish Dhawan — PhD Researcher at University of Florida" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Neural Planning Beyond Next-Token Prediction: A Survey of Learning Objectives, World Models, Search, and Closed-Loop Decision Making · Aashish Dhawan" />
+    <meta name="twitter:description" content="Aashish Dhawan — a survey of neural planning beyond next-token prediction: learning objectives, trajectory generation, world models, search, and closed-loop decision making, with the companion Neural Planning Atlas." />
+    <meta name="twitter:image" content="https://dhawan98.github.io/profile.png" />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Neural Planning Beyond Next-Token Prediction: A Survey of Learning Objectives, World Models, Search, and Closed-Loop Decision Making",
+  "name": "Neural Planning Beyond Next-Token Prediction: A Survey of Learning Objectives, World Models, Search, and Closed-Loop Decision Making",
+  "abstract": "Long-horizon planning requires decisions whose value depends on future states, actions, and observations, not only immediate prediction accuracy. We survey four lines of work on neural planning, which we call threads: autoregressive prediction and multi-step alternatives, trajectory-level generative decision making, world models and search, and grounding and closed-loop planning. We compare the threads through future-information exposure: what information about later states, actions, outcomes, or deliberative computations a model receives through its learning targets or conditioning inputs. This exposure is multidimensional, not scalar; we pair it with five secondary design axes, including execution-time feedback, kept separate from exposure. Five research questions organize the review, one per challenge: long-horizon generalization, shortcut learning, compounding error, partial observability, and recovery after execution failure. Richer supervision, trajectory generation, predictive dynamics, search, and closed-loop feedback act on different parts of the planning pipeline; we treat them as complementary design choices, not levels of capability. Each brings its own limitation: data and objective constraints, rollout error, inference cost, evaluator dependence, or incomplete recovery. Across eight task families, the better approach depends on conditions such as reward density, dataset, execution protocol, pretraining, and search budget, and no reviewed comparison isolates a single mechanism across threads; the closest, in discrete symbolic tasks, match model size, not test-time compute. Benchmark success alone does not establish general planning capability; evaluation must isolate it through interventions. Progress depends less on exposing a longer future than on choosing which future variables to supervise, which computation to amortize, and when interaction must resolve uncertainty.",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Aashish Dhawan",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "University of Florida"
+      }
+    }
+  ],
+  "datePublished": "2026",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+  },
+  "url": "https://dhawan98.github.io/papers/neural-planning-survey/",
+  "keywords": [
+    "neural planning",
+    "world models",
+    "neural reasoning",
+    "long-horizon decision making",
+    "next-token prediction",
+    "trajectory generation",
+    "search",
+    "closed-loop planning",
+    "survey"
+  ],
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "DOI",
+    "value": "10.5281/zenodo.24671900"
+  },
+  "sameAs": [
+    "https://zenodo.org/records/24671900",
+    "https://doi.org/10.5281/zenodo.24671900"
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-D8kKZ1bk.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DnfcBs6j.css">
+  </head>
+
+  <body>
+    <div id="root">
+      <!-- Fallback content for crawlers before React hydrates -->
+            <noscript>
+        <h1>Neural Planning Beyond Next-Token Prediction: A Survey of Learning Objectives, World Models, Search, and Closed-Loop Decision Making</h1>
+        <p>Aashish Dhawan</p>
+        <p>Zenodo preprint · 2026</p>
+        <h2>Abstract</h2>
+        <p>Long-horizon planning requires decisions whose value depends on future states, actions, and observations, not only immediate prediction accuracy. We survey four lines of work on neural planning, which we call threads: autoregressive prediction and multi-step alternatives, trajectory-level generative decision making, world models and search, and grounding and closed-loop planning. We compare the threads through future-information exposure: what information about later states, actions, outcomes, or deliberative computations a model receives through its learning targets or conditioning inputs. This exposure is multidimensional, not scalar; we pair it with five secondary design axes, including execution-time feedback, kept separate from exposure. Five research questions organize the review, one per challenge: long-horizon generalization, shortcut learning, compounding error, partial observability, and recovery after execution failure. Richer supervision, trajectory generation, predictive dynamics, search, and closed-loop feedback act on different parts of the planning pipeline; we treat them as complementary design choices, not levels of capability. Each brings its own limitation: data and objective constraints, rollout error, inference cost, evaluator dependence, or incomplete recovery. Across eight task families, the better approach depends on conditions such as reward density, dataset, execution protocol, pretraining, and search budget, and no reviewed comparison isolates a single mechanism across threads; the closest, in discrete symbolic tasks, match model size, not test-time compute. Benchmark success alone does not establish general planning capability; evaluation must isolate it through interventions. Progress depends less on exposing a longer future than on choosing which future variables to supervise, which computation to amortize, and when interaction must resolve uncertainty.</p>
+        <h2>Neural Planning Atlas</h2>
+        <p>The companion Neural Planning Atlas is an open research atlas of neural planning beyond next-token prediction, spanning learning objectives, trajectory generation, world models, search, and closed-loop decision making. It indexes every paper discussed in the survey together with additional reading, and lets readers filter by thread, research question, benchmark, and year.</p>
+        <ul>
+          <li><a href="https://zenodo.org/records/24671900">Zenodo</a></li>
+          <li><a href="https://zenodo.org/records/24671900/files/Neural%20Planning.pdf?download=1">PDF</a></li>
+          <li><a href="https://doi.org/10.5281/zenodo.24671900">DOI</a></li>
+          <li><a href="https://dhawan98.github.io/awesome-neural-planning/">Neural Planning Atlas</a></li>
+          <li><a href="https://github.com/dhawan98/awesome-neural-planning">GitHub resources</a></li>
+        </ul>
+        <p><a href="https://dhawan98.github.io/">Back to Aashish Dhawan's site</a></p>
+      </noscript>
+    </div>
+  </body>
+</html>
