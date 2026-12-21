@@ -199,6 +199,18 @@ const researchPublications: PublicationProps[] = [
     ],
   },
   {
+    title: "FlyHack: Stress-Testing Mechanistic Claims in a Connectome-Constrained Visual Model",
+    authors: "Aashish Dhawan",
+    conference: "arXiv preprint (q-bio.NC, cs.CV)",
+    year: "2026",
+    abstract: "Connectome-constrained networks make biological components directly accessible to intervention, but their mechanistic conclusions can still depend on the comparison model, intervention, circuit representation and trained solution. This paper stress-tests those dependencies in flyvis, a Drosophila motion-vision model, using its 50-model ensemble, task-matched causal CNN controls and replicated interventions, and argues that such claims must be scoped to the model family, intervention, representation and trained solution.",
+    paperUrl: "https://arxiv.org/abs/2610.13018",
+    extraLinks: [
+      { label: "PDF", href: "https://arxiv.org/pdf/2610.13018" },
+      { label: "DOI", href: "https://doi.org/10.48550/arXiv.2610.13018" },
+    ],
+  },
+  {
     title: "BM25-Augmented Many-Shot Translation for Low-Resource North-Eastern Indian Languages",
     authors: "Aashish Dhawan, Christopher Driggers-Ellis, Dzmitry Kasinets, Christan Grant, Daisy Zhe Wang",
     conference: "WMT26 @ EMNLP 2026, Budapest",
